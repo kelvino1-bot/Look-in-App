@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Look-In | Connect and Explore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="brand">
+  <h1>LOOK-IN</h1>
+  <p>Connect with the world.</p>
+</div>
+
+<!-- LOGIN -->
+<section id="auth" class="auth">
+  <div class="auth-card">
+    <h2>Welcome to Look-In</h2>
+    <p>Create an account or sign in.</p>
+
+    <div id="loginForm">
+      <input id="loginUser" placeholder="Email or phone number">
+      <input id="loginPass" type="password" placeholder="Password">
+      <button onclick="login()">Log In</button>
+      <p>New here? <a onclick="showSignup()">Create account</a></p>
+      <p><a onclick="showAdmin()">Admin login</a></p>
+    </div>
+
+    <div id="signupForm" hidden>
+      <input id="signupName" placeholder="Full name">
+      <input id="signupUser" placeholder="Email or phone number">
+      <input id="signupPass" type="password" placeholder="Create password">
+      <input id="signupCode" placeholder="Registration code">
+      <button onclick="signup()">Create Account</button>
+      <p><a onclick="showLogin()">Already have an account? Log in</a></p>
+    </div>
+
+    <div id="adminForm" hidden>
+      <h3>Administrator Login</h3>
+      <input id="adminName" placeholder="Admin username">
+      <input id="adminPass" type="password" placeholder="Admin password">
+      <button onclick="adminLogin()">Enter Admin Dashboard</button>
+      <p><a onclick="showLogin()">Back to login</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN WEBSITE -->
+<div id="app" hidden>
+
+<header>
+  <h2>LOOK-IN</h2>
+  <nav>
+    <button onclick="page('home')">Home</button>
+    <button onclick="page('explore')">Explore</button>
+    <button onclick="page('chat')">Chat</button>
+    <button onclick="page('friends')">Friends</button>
+    <button onclick="page('notifications')">🔔 <span id="notificationCount">0</span></button>
+    <button onclick="page('profile')">Profile</button>
+    <button id="adminNav" onclick="page('admin')" hidden>Admin</button>
+    <button onclick="logout()">Log out</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page">
+  <h2>Your Feed</h2>
+
+  <div class="card">
+    <h3>Create a post</h3>
+    <textarea id="postText" placeholder="What's happening?"></textarea>
+    <input id="postImage" placeholder="Image URL (optional)">
+    <button onclick="createPost()">Share Post</button>
+  </div>
+
+  <div id="feed"></div>
+</section>
+
+<!-- EXPLORE -->
+<section id="explore" class="page" hidden>
+  <h2>Explore Videos</h2>
+  <p>Discover videos shared by the community.</p>
+  <div class="card">
+    <h3>Share a video</h3>
+    <input id="videoURL" placeholder="Paste video URL">
+    <button onclick="addVideo()">Upload Video Link</button>
+  </div>
+  <div id="videos"></div>
+</section>
+
+<!-- CHAT -->
+<section id="chat" class="page" hidden>
+  <h2>Messages</h2>
+  <input id="chatTo" placeholder="Enter friend's email or phone">
+  <div id="messages" class="card"></div>
+  <textarea id="messageText" placeholder="Write a message..."></textarea>
+  <button onclick="sendMessage()">Send Message</button>
+</section>
+
+<!-- FRIENDS -->
+<section id="friends" class="page" hidden>
+  <h2>Find People</h2>
+  <input id="friendSearch" placeholder="Search by name..." oninput="showPeople()">
+  <div id="people"></div>
+</section>
+
+<!-- NOTIFICATIONS -->
+<section id="notifications" class="page" hidden>
+  <h2>Notifications</h2>
+  <div id="noticeList"></div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile" class="page" hidden>
+  <h2>My Profile</h2>
+  <div class="card profile-card">
+    <img id="myPhoto" src="https://placehold.co/120" alt="Profile picture">
+    <h2 id="myName"></h2>
+    <p id="myBio"></p>
+    <p id="myContact"></p>
+    <input type="file" id="photoFile" accept="image/*">
+    <input id="editName" placeholder="Your name">
+    <textarea id="editBio" placeholder="About yourself"></textarea>
+    <input id="editLocation" placeholder="Your location">
+    <button onclick="saveProfile()">Save Profile</button>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section id="admin" class="page" hidden>
+  <h2>Look-In Admin Dashboard</h2>
+  <div class="card">
+    <h3>Generate registration code</h3>
+    <button onclick="generateCode()">Generate New Code</button>
+    <p id="newCode"></p>
+    <p>You can copy this code and send it to the person you want to register.</p>
+    <button onclick="copyCode()">Copy Code</button>
+  </div>
+
+  <div class="card">
+    <h3>Registered accounts</h3>
+    <div id="userList"></div>
+  </div>
+</section>
+
+</main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
